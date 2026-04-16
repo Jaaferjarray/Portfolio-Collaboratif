@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Connexion — Portfolio Collaboratif</title>
+  <link rel="stylesheet" href="shared.css">
+  <link rel="stylesheet" href="login.css">
+</head>
+
+<body class="login-page fade-in">
+
+  <div class="animated-bg"></div>
+
+  <!-- Image de fond avec overlay -->
+  <div class="login-bg-photo"></div>
+
+  <div class="login-wrapper">
+
+    <!-- Panneau gauche déco (desktop) -->
+    <div class="login-side">
+      <div class="side-content">
+        <div class="side-logo">PC</div>
+        <h2>Portfolio<br>Collaboratif</h2>
+        <p>La plateforme académique pour valoriser vos compétences et projets.</p>
+        <div class="side-dots">
+          <span></span><span></span><span></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Formulaire -->
+    <div class="login-container" data-stagger>
+      <div class="form-header">
+        <h1 id="formTitle">Connexion</h1>
+        <p id="formSubtitle">Content de vous revoir 👋</p>
+      </div>
+
+      <!-- CONNEXION -->
+      <div id="connexion-box">
+        <div class="input-group">
+          <label>Email</label>
+          <input type="email" id="loginEmail" placeholder="vous@email.com" autocomplete="email">
+        </div>
+        <div class="input-group">
+          <label>Mot de passe</label>
+          <input type="password" id="password" placeholder="••••••••" autocomplete="current-password">
+        </div>
+        <button class="btn-submit" onclick="connexion()">Se connecter</button>
+
+        <p class="switch">
+          Pas encore inscrit ?
+          <a href="#" onclick="afficherInscription(); return false;">Créer un compte</a>
+        </p>
+      </div>
+
+      <!-- INSCRIPTION -->
+      <div id="inscription-box" style="display:none;">
+        <div class="input-group">
+          <label>Nom d'utilisateur</label>
+          <input type="text" id="newUser" placeholder="votre_pseudo">
+        </div>
+        <div class="input-group">
+          <label>Email</label>
+          <input type="email" id="email" placeholder="vous@email.com">
+        </div>
+        <div class="input-group">
+          <label>Mot de passe</label>
+          <input type="password" id="newPass" placeholder="••••••••">
+        </div>
+        <div class="input-group">
+          <label>Confirmer</label>
+          <input type="password" id="confirmPass" placeholder="••••••••">
+        </div>
+        <button class="btn-submit" onclick="inscription()">S'inscrire</button>
+
+        <p class="switch">
+          Déjà inscrit ?
+          <a href="#" onclick="afficherConnexion(); return false;">Se connecter</a>
+        </p>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="script.js"></script>
+  <script src="ui.js"></script>
+</body>
+</html>

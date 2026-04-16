@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Accueil — Portfolio Collaboratif</title>
+  <link rel="stylesheet" href="shared.css">
+  <link rel="stylesheet" href="home.css">
+</head>
+
+<body class="fade-in">
+
+  <div class="animated-bg"></div>
+
+  <!-- Header -->
+  <header class="topbar">
+    <div class="topbar-brand">
+      <div class="brand-logo">PC</div>
+      <span class="brand-name">Portfolio Collaboratif</span>
+    </div>
+
+    <nav class="topbar-nav">
+      <a href="profil.html" class="nav-link">Mon Profil</a>
+      <a href="portfolios.html" class="nav-link">Explorer</a>
+      <button id="logoutBtn" class="btn-logout">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+        Déconnexion
+      </button>
+    </nav>
+  </header>
+
+  <!-- Hero -->
+  <main class="home-main">
+    <section class="hero" data-stagger>
+      <div class="hero-eyebrow">Plateforme académique</div>
+      <h1 class="hero-title">
+        Bienvenue sur votre<br>
+        <span class="gradient-text">espace portfolio</span>
+      </h1>
+      <p class="hero-desc">
+        Créez, gérez et partagez votre portfolio académique.<br>
+        Découvrez les profils de vos camarades.
+      </p>
+
+      <div class="hero-actions">
+        <a href="profil.html" class="card-action primary">
+          <div class="card-action-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          </div>
+          <div class="card-action-text">
+            <strong>Mon Profil</strong>
+            <span>Gérez vos informations et compétences</span>
+          </div>
+          <svg class="card-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+
+        <a href="portfolios.html" class="card-action secondary">
+          <div class="card-action-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          </div>
+          <div class="card-action-text">
+            <strong>Explorer</strong>
+            <span>Parcourez les portfolios des étudiants</span>
+          </div>
+          <svg class="card-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <script src="ui.js"></script>
+  <script>
+    async function checkUser() {
+      const res  = await fetch("/api/me");
+      const data = await res.json();
+      if (!data.loggedIn) window.location.href = "login.html";
+    }
+
+    document.getElementById("logoutBtn").addEventListener("click", async () => {
+      showToast("Déconnexion en cours…", "info");
+      const res  = await fetch("/api/logout");
+      const data = await res.json();
+      setTimeout(() => { window.location.href = data.redirect; }, 800);
+    });
+
+    checkUser();
+  </script>
+</body>
+</html>

@@ -1,0 +1,228 @@
+
+
+
+.login-bg-photo {
+  position: fixed;
+  inset: 0;
+  background: url("PhotoEtudiant.png") no-repeat center / cover;
+  opacity: 0.07;
+  z-index: 0;
+}
+
+
+.login-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  padding: 40px 20px;
+}
+
+.login-wrapper {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  width: 100%;
+  max-width: 860px;
+  background: var(--bg-glass);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-card), 0 0 80px rgba(79,143,255,0.06);
+  backdrop-filter: blur(24px);
+}
+
+.login-side {
+  flex: 1;
+  padding: 52px 40px;
+  background: linear-gradient(160deg, rgba(79,143,255,0.12) 0%, rgba(0,212,255,0.04) 100%);
+  border-right: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.side-content {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.side-logo {
+  width: 52px;
+  height: 52px;
+  background: linear-gradient(135deg, var(--blue), var(--cyan));
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 18px;
+  color: white;
+  box-shadow: 0 8px 24px var(--blue-glow);
+}
+
+.side-content h2 {
+  font-size: 32px;
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  background: linear-gradient(135deg, var(--white), var(--blue));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.side-content p {
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.7;
+  max-width: 240px;
+}
+
+.side-dots {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.side-dots span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--border);
+}
+
+.side-dots span:first-child {
+  background: var(--blue);
+  box-shadow: 0 0 8px var(--blue-glow);
+}
+
+
+.login-container {
+  flex: 1;
+  padding: 52px 44px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.form-header {
+  margin-bottom: 32px;
+}
+
+.form-header h1 {
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin-bottom: 6px;
+  transition: opacity 0.3s;
+}
+
+.form-header p {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+/* Input group */
+.input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-bottom: 16px;
+}
+
+.input-group label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.input-group input {
+  width: 100%;
+  padding: 13px 16px;
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  background: var(--bg-input);
+  border: 1px solid var(--border);
+  color: var(--white);
+  transition: border-color var(--transition), box-shadow var(--transition), background var(--transition);
+}
+
+.input-group input:focus {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px var(--blue-glow);
+  background: rgba(20, 20, 40, 0.9);
+}
+
+/* Bouton submit */
+.btn-submit {
+  width: 100%;
+  padding: 14px;
+  background: linear-gradient(135deg, var(--blue), #2a6aff);
+  color: white;
+  border: none;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-main);
+  font-weight: 600;
+  font-size: 15px;
+  cursor: pointer;
+  margin-top: 8px;
+  margin-bottom: 20px;
+  transition: transform var(--transition), box-shadow var(--transition), filter var(--transition);
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-submit::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(rgba(255,255,255,0.1), transparent);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.btn-submit:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 28px var(--blue-glow);
+  filter: brightness(1.08);
+}
+
+.btn-submit:hover::after { opacity: 1; }
+.btn-submit:active { transform: translateY(0); }
+
+
+.switch {
+  font-size: 13px;
+  color: var(--muted);
+  text-align: center;
+}
+
+.switch a {
+  color: var(--blue);
+  text-decoration: none;
+  font-weight: 600;
+  transition: color 0.2s;
+}
+
+.switch a:hover {
+  color: var(--cyan);
+  text-decoration: underline;
+}
+
+/* Transition entre les formulaires */
+#connexion-box, #inscription-box {
+  animation: fadeInPage 0.4s ease both;
+}
+
+/* ── Responsive ───────────────────────── */
+@media (max-width: 680px) {
+  .login-side { display: none; }
+  .login-wrapper { max-width: 420px; }
+  .login-container { padding: 40px 28px; }
+}

@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Mon Profil — Portfolio Collaboratif</title>
+  <link rel="stylesheet" href="shared.css">
+  <link rel="stylesheet" href="profil.css">
+</head>
+
+<body class="fade-in">
+
+  <div class="animated-bg"></div>
+
+
+  <header class="profil-header">
+    <div class="topbar-brand">
+      <div class="brand-logo">PC</div>
+      <span class="brand-name">Portfolio Collaboratif</span>
+    </div>
+    <div class="header-nav">
+      <a href="home.html" class="nav-link">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
+        Accueil
+      </a>
+      <a href="portfolios.html" class="nav-link">Explorer</a>
+    </div>
+  </header>
+
+
+  <div class="profil-outer">
+    <div class="profile-container">
+
+      
+      <div class="cover">
+        <div class="cover-overlay"></div>
+      </div>
+
+      <form id="profileForm" enctype="multipart/form-data">
+
+        <div class="profile-photo-box">
+          <img id="profileImage" src="images/default.png" alt="Photo de profil">
+          <label for="uploadPhoto" class="add-photo" title="Changer la photo">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          </label>
+          <input type="file" id="uploadPhoto" name="profileImage" accept="image/*">
+        </div>
+
+        <div class="profile-info">
+          <input type="text" placeholder="Votre nom complet" class="input-name" name="full_name" id="full_name">
+          <p class="input-hint">Prénom et nom affichés sur votre portfolio</p>
+        </div>
+
+       
+        <div class="section">
+          <h3 class="section-title">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            Informations personnelles
+          </h3>
+          <div class="form-grid">
+            <div class="form-field">
+              <label>Email</label>
+              <input type="email" placeholder="vous@email.com" name="email" id="email">
+            </div>
+            <div class="form-field">
+              <label>Téléphone</label>
+              <input type="text" placeholder="+213 ..." name="phone" id="phone">
+            </div>
+            <div class="form-field">
+              <label>GitHub</label>
+              <input type="text" placeholder="github.com/vous" name="github" id="github">
+            </div>
+            <div class="form-field">
+              <label>LinkedIn</label>
+              <input type="text" placeholder="linkedin.com/in/vous" name="linkedin" id="linkedin">
+            </div>
+            <div class="form-field">
+              <label>Date de naissance</label>
+              <input type="date" name="birth_date" id="birth_date">
+            </div>
+            <div class="form-field">
+              <label>Niveau d'études</label>
+              <select name="level" id="level">
+                <option value="">— Sélectionner —</option>
+                <option value="Licence">Licence</option>
+                <option value="Cycle">Cycle</option>
+                <option value="Master">Master</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Compétences -->
+        <div class="section">
+          <h3 class="section-title">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+            Compétences
+          </h3>
+          <textarea name="skills" id="skills" placeholder="Ex: Python, React, Machine Learning, Design UI…" rows="4"></textarea>
+        </div>
+
+        <!-- Certificats -->
+        <div class="section">
+          <h3 class="section-title">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            Certificats
+          </h3>
+          <label class="file-upload-btn" for="certificates">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            Ajouter des certificats
+          </label>
+          <input type="file" id="certificates" name="certificates" multiple>
+          <div id="certificateList" class="file-list"></div>
+        </div>
+
+        <!-- Projets -->
+        <div class="section">
+          <h3 class="section-title">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+            Projets
+          </h3>
+          <div id="projects" class="file-list"></div>
+          <label class="file-upload-btn" for="projectFile">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            Ajouter des projets
+          </label>
+          <input type="file" id="projectFile" name="projects" multiple>
+        </div>
+
+        <!-- Bouton save -->
+        <div class="form-footer">
+          <button type="submit" class="btn-save">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+            Enregistrer le profil
+          </button>
+        </div>
+
+      </form>
+    </div>
+  </div>
+
+  <script src="profil.js"></script>
+  <script src="ui.js"></script>
+</body>
+</html>
